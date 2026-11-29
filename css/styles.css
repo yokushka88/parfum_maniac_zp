@@ -96,7 +96,7 @@ h3 { font-size: var(--fs-h3); }
 }
 .btn .icon { width: 20px; height: 20px; }
 @media (min-width: 1024px) { .btn { min-height: 48px; font-size: 16px; } }
-.btn--block { width: 100%; }
+.btn--block { width: 100%; white-space: normal; text-wrap: balance; line-height: 1.25; padding-block: 8px; } /* длинные украинские подписи переносятся, а не вылезают */
 .btn:focus-visible { box-shadow: var(--sh-focus); border-radius: var(--r-md); }
 
 .btn--primary { background: var(--c-gold); color: var(--c-text-on-accent); }
