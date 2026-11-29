@@ -59,7 +59,7 @@
       var n = PM.cart.count();
       badge.textContent = n > 99 ? '99+' : String(n);
       badge.hidden = n === 0;
-      btn.setAttribute('aria-label', 'Корзина, товаров: ' + n);
+      btn.setAttribute('aria-label', 'Кошик, товарів: ' + n);
       bar.classList.toggle('has-items', n > 0);
       $('sticky-count').textContent = PM.itemsWord(n);
       $('sticky-total').textContent = PM.formatPrice(PM.cart.total());
@@ -89,15 +89,23 @@
     }
   }
 
-  /* ---------- Hero: три флакона ---------- */
+  /* ---------- Hero: три флакона ----------
+     Обёртки: .hero__bottle (появление) > .hero__float (парение) > .hero__spin (поворот rotateY)
+     > SVG + .hero__shine (блик по стеклу, двигается синхронно с поворотом). Вся анимация — CSS. */
+  function heroBottle(mod, opts) {
+    return '<div class="hero__bottle hero__bottle--' + mod + '"><div class="hero__float"><div class="hero__spin">' +
+      PM.bottleSVG(opts) +
+      '<span class="hero__shine hero__shine--s' + opts.shape + '"><span></span></span>' +
+      '</div></div></div>';
+  }
   function initHeroArt() {
     var art = $('hero-art');
     if (!art) return;
     art.innerHTML =
       '<div class="hero__glow"></div>' +
-      '<div class="hero__bottle hero__bottle--a">' + PM.bottleSVG({ brand: 'Parfum', gender: 'женский', shape: 0 }) + '</div>' +
-      '<div class="hero__bottle hero__bottle--b">' + PM.bottleSVG({ brand: 'Maniac', gender: 'унисекс', shape: 1 }) + '</div>' +
-      '<div class="hero__bottle hero__bottle--c">' + PM.bottleSVG({ brand: 'Niche', gender: 'мужской', shape: 2 }) + '</div>';
+      heroBottle('a', { brand: 'Parfum', gender: 'female', shape: 0 }) +
+      heroBottle('b', { brand: 'Maniac', gender: 'unisex', shape: 1 }) +
+      heroBottle('c', { brand: 'Niche', gender: 'male', shape: 2 });
   }
 
   /* ---------- Отзывы: точки и «Читать полностью» ---------- */

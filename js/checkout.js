@@ -4,7 +4,7 @@
   var PM = (window.PM = window.PM || {});
   var FORM_KEY = 'pm_checkout_v1';
   var STEPS = ['cart', 'checkout', 'done'];
-  var TITLES = { cart: 'Корзина', checkout: 'Оформление', done: 'Заказ' };
+  var TITLES = { cart: 'Кошик', checkout: 'Оформлення', done: 'Замовлення' };
 
   var els = {};
   var step = 'cart';
@@ -79,17 +79,17 @@
         '<div class="cart-line__info">' +
         '<p class="cart-line__brand">' + PM.esc(p.brand) + '</p>' +
         '<p class="cart-line__name">' + PM.esc(p.name) + '</p>' +
-        '<p class="cart-line__vol">' + PM.esc(PM.capitalize(v.type || '') + ' ' + (v.unit || v.volume_ml + ' мл')) + ' · ' + PM.formatPrice(v.price) + '</p>' +
-        '<div class="stepper" role="group" aria-label="Количество: ' + PM.esc(title) + '">' +
-        '<button type="button" class="stepper__btn" data-act="dec" aria-label="' + (atMin ? 'Удалить из корзины' : 'Уменьшить количество') + '">' +
+        '<p class="cart-line__vol">' + PM.esc(PM.capitalize(PM.typeLabel(v.type)) + ' ' + (v.unit || v.volume_ml + ' мл')) + ' · ' + PM.formatPrice(v.price) + '</p>' +
+        '<div class="stepper" role="group" aria-label="Кількість: ' + PM.esc(title) + '">' +
+        '<button type="button" class="stepper__btn" data-act="dec" aria-label="' + (atMin ? 'Видалити з кошика' : 'Зменшити кількість') + '">' +
         '<svg class="icon" aria-hidden="true"><use href="#' + (atMin ? 'i-trash' : 'i-minus') + '"/></svg></button>' +
         '<span class="stepper__val" aria-live="polite">' + l.qty + '</span>' +
-        '<button type="button" class="stepper__btn" data-act="inc" aria-label="Увеличить количество"' + (atMax ? ' disabled' : '') + '>' +
+        '<button type="button" class="stepper__btn" data-act="inc" aria-label="Збільшити кількість"' + (atMax ? ' disabled' : '') + '>' +
         '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>' +
         '</div></div>' +
         '<div class="cart-line__side">' +
         '<p class="cart-line__sum">' + PM.formatPrice(l.sum) + '</p>' +
-        '<button type="button" class="cart-line__remove" data-act="remove">Удалить</button>' +
+        '<button type="button" class="cart-line__remove" data-act="remove">Видалити</button>' +
         '</div></li>';
     }).join('');
     els.empty.hidden = lines.length > 0;
@@ -133,10 +133,10 @@
   }
 
   var validators = {
-    name: function (v) { return v.trim().length >= 2 ? '' : 'Укажите имя'; },
-    phone: function (v) { return v.replace(/\D/g, '').length === 12 ? '' : 'Укажите телефон в формате +380 67 123 45 67'; },
-    city: function (v) { return v.trim().length >= 2 ? '' : 'Укажите город'; },
-    branch: function (v) { return v.trim().length >= 1 ? '' : 'Укажите отделение или почтомат'; }
+    name: function (v) { return v.trim().length >= 2 ? '' : 'Вкажіть ім\'я'; },
+    phone: function (v) { return v.replace(/\D/g, '').length === 12 ? '' : 'Вкажіть телефон у форматі +380 67 123 45 67'; },
+    city: function (v) { return v.trim().length >= 2 ? '' : 'Вкажіть місто'; },
+    branch: function (v) { return v.trim().length >= 1 ? '' : 'Вкажіть відділення або поштомат'; }
   };
 
   function validateField(input) {
@@ -166,30 +166,30 @@
   function buildOrderText(d) {
     var lines = PM.cart.lines();
     var out = [];
-    out.push('Здравствуйте! Хочу оформить заказ с сайта Parfum Maniac:');
+    out.push('Вітаю! Хочу оформити замовлення з сайту Parfum Maniac:');
     out.push('');
     lines.forEach(function (l, i) {
       var v = l.variant;
-      out.push((i + 1) + '. ' + l.product.brand + ' — ' + l.product.name + ', ' + (v.type ? v.type + ' ' : '') + (v.unit || v.volume_ml + ' мл') +
+      out.push((i + 1) + '. ' + l.product.brand + ' — ' + l.product.name + ', ' + (v.type ? PM.typeLabel(v.type) + ' ' : '') + (v.unit || v.volume_ml + ' мл') +
         ' × ' + l.qty + ' = ' + PM.formatPrice(l.sum));
     });
     out.push('');
-    out.push('Итого: ' + PM.formatPrice(PM.cart.total()) + ' (без доставки)');
+    out.push('Разом: ' + PM.formatPrice(PM.cart.total()) + ' (без доставки)');
     out.push('');
-    out.push('Имя: ' + d.name);
+    out.push('Ім\'я: ' + d.name);
     out.push('Телефон: ' + d.phone);
-    out.push('Город: ' + d.city);
-    out.push('Новая Почта: ' + d.branch);
-    out.push('Связаться: ' + d.contact);
-    if (d.comment) out.push('Комментарий: ' + d.comment);
+    out.push('Місто: ' + d.city);
+    out.push('Відділення НП: ' + d.branch);
+    out.push('Зв\'язатися: ' + d.contact);
+    if (d.comment) out.push('Коментар: ' + d.comment);
     return out.join('\n').replace(/ /g, ' ');
   }
 
   function showCopyResult(ok) {
     els.hint.classList.toggle('is-error', !ok);
     els.hint.textContent = ok
-      ? 'Текст заказа скопирован — вставьте его в чат'
-      : 'Не получилось скопировать автоматически — выделите текст заказа ниже и скопируйте его';
+      ? 'Текст замовлення скопійовано — вставте його в чат'
+      : 'Не вдалося скопіювати автоматично — виділіть текст замовлення нижче й скопіюйте його';
   }
 
   function onSubmit(e) {
@@ -232,7 +232,9 @@
       if (typeof saved[k] === 'string') fld(k).value = saved[k];
     });
     if (typeof saved.contact === 'string') {
-      var r = els.form.querySelector('input[name="contact"][value="' + saved.contact.replace(/"/g, '') + '"]');
+      // форма раньше сохраняла русское «Звонок»
+      var c = /^(звон|дзвін)/i.test(saved.contact) ? 'Дзвінок' : saved.contact;
+      var r = els.form.querySelector('input[name="contact"][value="' + c.replace(/"/g, '') + '"]');
       if (r) r.checked = true;
     }
   }
@@ -319,7 +321,7 @@
       $('copy-again').addEventListener('click', function () {
         PM.copyText(orderText).then(function (ok) {
           showCopyResult(ok);
-          if (ok) PM.toast('Текст заказа скопирован — вставьте его в чат');
+          if (ok) PM.toast('Текст замовлення скопійовано — вставте його в чат');
           else { els.orderText.focus(); els.orderText.select(); }
         });
       });

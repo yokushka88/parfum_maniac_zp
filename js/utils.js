@@ -21,7 +21,7 @@
     return s + ' грн';
   };
 
-  /** plural(3, ['товар','товара','товаров']) */
+  /** plural(3, ['товар','товари','товарів']) */
   PM.plural = function (n, forms) {
     var a = Math.abs(n) % 100, b = a % 10;
     if (a > 10 && a < 20) return forms[2];
@@ -29,7 +29,51 @@
     if (b === 1) return forms[0];
     return forms[2];
   };
-  PM.itemsWord = function (n) { return n + ' ' + PM.plural(n, ['товар', 'товара', 'товаров']); };
+  PM.itemsWord = function (n) { return n + ' ' + PM.plural(n, ['товар', 'товари', 'товарів']); };
+
+  /* ---------- Нормализация значений из prices.json ----------
+     Сравниваем не сырые строки, а ключи: принимаются украинские, русские и английские
+     варианты, регистр и лишние пробелы не важны. */
+  function low(s) { return String(s == null ? '' : s).trim().toLowerCase().replace(/ё/g, 'е'); }
+  PM.norm = low;
+
+  /** «жіночий» / «женский» / female -> 'female'; «чоловічий» / «мужской» / male -> 'male'; иначе 'unisex' */
+  PM.genderKey = function (g) {
+    g = low(g);
+    if (/^(жін|жен|fem|wom)/.test(g)) return 'female';
+    if (/^(чол|муж|male|man|men)/.test(g)) return 'male';
+    return 'unisex';
+  };
+  PM.GENDER_LABELS = { female: 'Жіночий', male: 'Чоловічий', unisex: 'Унісекс' };
+
+  /** «розпив» / «распив» / decant -> 'decant'; «флакон» / bottle -> 'bottle'; иначе сама строка */
+  PM.typeKey = function (t) {
+    t = low(t);
+    if (/^(розпив|распив|decant|пробн|відлив|отлив)/.test(t)) return 'decant';
+    if (/^(флакон|bottle|full)/.test(t)) return 'bottle';
+    return t;
+  };
+  PM.TYPE_LABELS = { decant: 'розпив', bottle: 'флакон' };
+  PM.typeLabel = function (t) { var k = PM.typeKey(t); return PM.TYPE_LABELS[k] || String(t || ''); };
+
+  /** Категории: украинские / русские / английские названия -> ключ; неизвестные — как есть */
+  var CATEGORIES = [
+    { key: 'luxury', label: 'Люкс', re: /^(люкс|lux)/ },
+    { key: 'selective', label: 'Селективна', re: /^(селектив|selective)/ },
+    { key: 'niche', label: 'Нішева', re: /^(ніш|ниш|niche)/ },
+    { key: 'arabic', label: 'Арабська', re: /^(араб|arab)/ }
+  ];
+  PM.categoryKey = function (c) {
+    c = low(c);
+    if (!c) return '';
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].re.test(c)) return CATEGORIES[i].key;
+    return c;
+  };
+  PM.categoryLabel = function (c) {
+    var k = PM.categoryKey(c);
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].key === k) return CATEGORIES[i].label;
+    return PM.capitalize(String(c || '').trim());
+  };
 
   PM.esc = function (s) {
     return String(s == null ? '' : s)

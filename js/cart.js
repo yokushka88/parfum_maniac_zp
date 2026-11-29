@@ -14,13 +14,19 @@
     return arr.filter(function (x) {
       return x && typeof x.id === 'string' && typeof x.v === 'string' && x.qty > 0;
     }).map(function (x) {
-      return { id: x.id, v: x.v, qty: Math.min(MAX_QTY, Math.floor(x.qty)) };
+      return { id: x.id, v: migrateKey(x.v), qty: Math.min(MAX_QTY, Math.floor(x.qty)) };
     });
   }
 
+  /** Ключ варианта строится из нормализованного типа: 'decant-5', 'bottle-100' */
   PM.variantKey = function (variant) {
-    return String(variant.type || '') + '-' + String(variant.volume_ml != null ? variant.volume_ml : variant.unit);
+    return PM.typeKey(variant.type) + '-' + String(variant.volume_ml != null ? variant.volume_ml : variant.unit);
   };
+  /** Старые корзины хранили сырой тип («распив-5»): переводим в новый ключ */
+  function migrateKey(v) {
+    var i = v.lastIndexOf('-');
+    return i > 0 ? PM.typeKey(v.slice(0, i)) + v.slice(i) : v;
+  }
   PM.variantInStock = function (variant) {
     return !(variant.inStock === false || variant.in_stock === false || variant.available === false);
   };
