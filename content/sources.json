@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.instagram.com/parfum_maniac_zp/",
+      "type": "instagram_profile",
+      "provided_by": "заказчик",
+      "status": "failed",
+      "details": "Один запрос через WebFetch, ответ HTTP 429 Too Many Requests. Обход не делался.",
+      "used_for": ["название", "город", "ссылка на Instagram в контактах"]
+    }
+  ],
+  "searches": [
+    {"query": "parfum_maniac_zp", "result": "совпадений с магазином нет"},
+    {"query": "Parfum Maniac Запорожье", "result": "совпадений с магазином нет"},
+    {"query": "парфюм маньяк Запоріжжя", "result": "совпадений с магазином нет"},
+    {"query": "\"parfum maniac\" zp OR Запоріжжя OR Запорожье instagram OR telegram", "result": "совпадений с магазином нет"},
+    {"query": "\"parfum_maniac\"", "result": "совпадений с магазином нет"}
+  ],
+  "rejected": [
+    {"url": "https://bigl.ua/s4120246-aromanyak", "reason": "Другое название («Ароманьяк»), связь с Parfum Maniac не подтверждена"},
+    {"url": "https://top20.ua/zp/magazini-supermarketi/magazinyi-kosmetiki-i-parfyumerii/elite-parfum-3.html", "reason": "Другой магазин (Elite Parfum, Запорожье)"}
+  ],
+  "images": []
+}
