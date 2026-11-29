@@ -177,6 +177,7 @@
         if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    document.documentElement.classList.add('reveal-on');
     Array.prototype.forEach.call(els, function (el) { io.observe(el); });
   }
 

@@ -369,9 +369,9 @@ h3 { font-size: var(--fs-h3); }
 @media (min-width: 1024px) { .section-head { margin-bottom: 48px; } }
 
 /* Появление при скролле */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+.reveal-on .reveal { opacity: 0; transform: translateY(24px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+.reveal-on .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal-on .reveal { opacity: 1; transform: none; transition: none; } }
 
 /* ========== Преимущества ========== */
 .features { display: flex; flex-direction: column; }
