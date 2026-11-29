@@ -14,6 +14,26 @@
       ]
     }
   ],
+  "attempts": [
+    {
+      "date": "2026-11-29",
+      "requested_by": "заказчик",
+      "method": "WebFetch, обычный публичный доступ, без обхода",
+      "requests": [
+        {
+          "url": "https://www.instagram.com/parfum_maniac_zp/",
+          "http_status": 429,
+          "result": "Too Many Requests, тело ответа не получено"
+        },
+        {
+          "url": "https://www.instagram.com/parfum_maniac_zp/?hl=ru",
+          "http_status": 429,
+          "result": "Too Many Requests, тело ответа не получено"
+        }
+      ],
+      "outcome": "Данные не получены, landing.md и prices.json не менялись, DEMO-контент оставлен."
+    }
+  ],
   "searches": [
     {
       "query": "parfum_maniac_zp",
