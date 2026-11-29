@@ -4,22 +4,15 @@
   var PM = (window.PM = window.PM || {});
   var uidCounter = 0;
 
+  // цвета «сока» по ключу пола (PM.genderKey из utils.js понимает и украинские, и русские значения)
   var JUICE = {
-    'женский': ['#E8A0A8', '#8A2338'],
-    'мужской': ['#C9B48A', '#6B5A3A'],
-    'унисекс': ['#E8C27E', '#BE9349']
-  };
-
-  PM.genderKey = function (g) {
-    g = String(g || '').toLowerCase();
-    if (g.indexOf('жен') === 0 || g === 'female') return 'female';
-    if (g.indexOf('муж') === 0 || g === 'male') return 'male';
-    return 'unisex';
+    female: ['#E8A0A8', '#8A2338'],
+    male: ['#C9B48A', '#6B5A3A'],
+    unisex: ['#E8C27E', '#BE9349']
   };
 
   function juiceFor(gender) {
-    var k = PM.genderKey(gender);
-    return k === 'female' ? JUICE['женский'] : k === 'male' ? JUICE['мужской'] : JUICE['унисекс'];
+    return JUICE[PM.genderKey(gender)] || JUICE.unisex;
   }
 
   /** Подпись на этикетке: бренд uppercase; длиннее 16 символов — инициалы */

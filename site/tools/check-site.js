@@ -109,33 +109,49 @@ async function overflowX(page) {
     await page.waitForSelector('.product-card');
 
     check(await page.isVisible('#demo-bar'), 'демо-плашка видна (demo: true)');
-    check((await page.textContent('#demo-bar')).includes('Демо-версия: ассортимент, цены и контакты примерные'), 'текст демо-плашки');
+    check((await page.textContent('#demo-bar')).includes('Демо-версія: асортимент, ціни та контакти орієнтовні'), 'текст демо-плашки');
     const html = await page.content();
     check(!/\[DEMO\]|TODO|\+380 00/.test(await page.evaluate(() => document.body.innerText)), 'на странице нет [DEMO], TODO и фиктивного телефона');
     check(!/href="tel:/.test(html), 'нет tel:-ссылок');
+    check((await page.getAttribute('html', 'lang')) === 'uk', 'html lang="uk"');
+    const ruText = await page.evaluate(() => {
+      const t = document.body.innerText + ' ' + Array.from(document.querySelectorAll('[aria-label],[alt],[title],[placeholder]'))
+        .map((e) => [e.getAttribute('aria-label'), e.getAttribute('alt'), e.getAttribute('title'), e.getAttribute('placeholder')].join(' ')).join(' ');
+      return (t.match(/[^\s]*[ыэъё][^\s]*/gi) || []).slice(0, 10);
+    });
+    check(ruText.length === 0, 'на странице нет русских букв ы/э/ъ/ё' + (ruText.length ? ': ' + ruText.join(', ') : ''));
+
+    // Hero: флаконы вращаются (transform меняется между кадрами)
+    const frame = () => page.$$eval('#hero-art .hero__spin', (els) => els.map((e) => getComputedStyle(e).transform));
+    const f1 = await frame();
+    await page.waitForTimeout(700);
+    const f2 = await frame();
+    check(f1.length === 3 && f1.every((t, i) => t !== 'none' && t !== f2[i]), 'hero: 3 флакона, transform меняется между кадрами');
+    const shine = await page.$$eval('#hero-art .hero__shine > span', (els) => els.map((e) => getComputedStyle(e).animationName));
+    check(shine.length === 3 && shine.every((n) => n === 'hero-shine'), 'hero: блик анимирован');
     check((await page.$$('.product-card')).length === 15, '15 карточек товаров');
     let ov = await overflowX(page);
     check(ov.scroll <= 360, 'нет горизонтального скролла на 360 (scrollWidth=' + ov.scroll + ')');
     if (ov.bad.length) console.log('     вылезают:', ov.bad);
 
     // Фильтры
-    await page.click('#f-gender [data-value="женский"]');
+    await page.click('#f-gender [data-value="female"]');
     await page.waitForTimeout(450);
     let metas = await page.$$eval('.product-card__meta', (els) => els.map((e) => e.textContent));
-    check(metas.length === 4 && metas.every((m) => m.startsWith('Женский')), 'фильтр «Женские»: ' + metas.length + ' шт.');
+    check(metas.length === 4 && metas.every((m) => m.startsWith('Жіночий')), 'фильтр «Жіночі»: ' + metas.length + ' шт.');
     check(await page.isVisible('#f-reset'), 'кнопка «Сбросить» появилась');
-    await page.click('#f-cat [data-value="арабская"]');
+    await page.click('#f-cat [data-value="arabic"]');
     await page.waitForTimeout(450);
     metas = await page.$$eval('.product-card__meta', (els) => els.map((e) => e.textContent));
-    check(metas.length === 1 && metas[0] === 'Женский · Арабская', 'фильтр «Женские» + «Арабская»: ' + metas.join('|'));
-    check((await page.textContent('#f-count')) === 'Найдено: 1', 'счётчик «Найдено: 1»');
-    await page.click('#f-gender [data-value="мужской"]');
+    check(metas.length === 1 && metas[0] === 'Жіночий · Арабська', 'фильтр «Жіночі» + «Арабська»: ' + metas.join('|'));
+    check((await page.textContent('#f-count')) === 'Знайдено: 1', 'счётчик «Знайдено: 1»');
+    await page.click('#f-gender [data-value="male"]');
     await page.waitForTimeout(450);
     metas = await page.$$eval('.product-card__meta', (els) => els.map((e) => e.textContent));
-    check(metas.length === 1 && metas[0] === 'Мужской · Арабская', 'фильтр «Мужские» + «Арабская»');
-    await page.click('#f-cat [data-value="селективная"]');
+    check(metas.length === 1 && metas[0] === 'Чоловічий · Арабська', 'фильтр «Чоловічі» + «Арабська»');
+    await page.click('#f-cat [data-value="selective"]');
     await page.waitForTimeout(450);
-    check(await page.isVisible('#catalog-nothing'), 'пусто после фильтра: показан блок «По этим фильтрам ничего нет»');
+    check(await page.isVisible('#catalog-nothing'), 'пусто после фильтра: показан блок «За цими фільтрами нічого немає»');
     await page.click('#f-reset-2');
     await page.waitForTimeout(450);
     check((await page.$$('.product-card')).length === 15, 'сброс фильтров: снова 15');
@@ -144,7 +160,7 @@ async function overflowX(page) {
     await page.focus('#f-gender [data-value="all"]');
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(450);
-    check((await page.getAttribute('#f-gender [data-value="женский"]', 'aria-checked')) === 'true', 'стрелка вправо в фильтре выбирает следующий чип');
+    check((await page.getAttribute('#f-gender [data-value="female"]', 'aria-checked')) === 'true', 'стрелка вправо в фильтре выбирает следующий чип');
     await page.click('#f-gender [data-value="all"]');
     await page.waitForTimeout(450);
 
@@ -159,9 +175,9 @@ async function overflowX(page) {
 
     // Добавление в корзину
     await card.locator('[data-add]').click();
-    check(await card.locator('[data-add]').evaluate((b) => b.classList.contains('is-done')), 'кнопка показывает «В корзине»');
+    check(await card.locator('[data-add]').evaluate((b) => b.classList.contains('is-done')), 'кнопка показывает «У кошику»');
     check((await page.textContent('#cart-count')) === '1', 'счётчик корзины = 1');
-    check(await page.isVisible('.toast'), 'toast «Добавлено» показан');
+    check(await page.isVisible('.toast'), 'toast «Додано» показан');
     const khamrah = page.locator('.product-card[data-id="lattafa-khamrah"]');
     await khamrah.locator('.vol', { hasText: '5 мл' }).click();
     await khamrah.locator('[data-add]').click();
@@ -202,7 +218,7 @@ async function overflowX(page) {
     await page.waitForTimeout(450);
     await page.click('#to-checkout');
     await page.waitForTimeout(450);
-    check((await page.textContent('#drawer-title-text')) === 'Оформление', 'шаг «Оформление»');
+    check((await page.textContent('#drawer-title-text')) === 'Оформлення', 'шаг «Оформлення»');
     await page.click('#checkout-submit');
     const errs = await page.$$eval('.field__error:not([hidden])', (e) => e.length);
     check(errs === 4, 'пустая форма: 4 ошибки (' + errs + ')');
@@ -211,15 +227,15 @@ async function overflowX(page) {
     await page.click('#f-phone');
     await page.keyboard.type('0671234567');
     check((await page.inputValue('#f-phone')) === '+380 67 123 45 67', 'маска телефона: ' + await page.inputValue('#f-phone'));
-    await page.fill('#f-city', 'Запорожье');
-    await page.fill('#f-branch', 'Отделение № 12');
-    await page.fill('#f-comment', 'Позвоните перед отправкой');
+    await page.fill('#f-city', 'Запоріжжя');
+    await page.fill('#f-branch', 'Відділення № 12');
+    await page.fill('#f-comment', 'Зателефонуйте перед відправкою');
     await page.screenshot({ path: path.join(SHOTS, 'mobile-360-checkout.png') });
     await page.click('#checkout-submit');
     await page.waitForTimeout(600);
-    check((await page.textContent('#copy-hint')).includes('Текст заказа скопирован — вставьте его в чат'), 'подсказка «Текст заказа скопирован — вставьте его в чат»');
+    check((await page.textContent('#copy-hint')).includes('Текст замовлення скопійовано — вставте його в чат'), 'подсказка «Текст замовлення скопійовано — вставте його в чат»');
     const clip = await page.evaluate(() => navigator.clipboard.readText());
-    check(clip.includes('Dior — Sauvage Eau de Parfum, флакон 100 мл × 1 = 5 200 грн') && clip.includes('Lattafa — Khamrah, распив 5 мл × 2 = 180 грн') && clip.includes('Итого: 5 380 грн') && clip.includes('+380 67 123 45 67'), 'в буфере обмена текст заказа');
+    check(clip.includes('Dior — Sauvage Eau de Parfum, флакон 100 мл × 1 = 5 200 грн') && clip.includes('Lattafa — Khamrah, розпив 5 мл × 2 = 180 грн') && clip.includes('Разом: 5 380 грн') && clip.includes('Відділення НП: Відділення № 12') && clip.includes('+380 67 123 45 67'), 'в буфере обмена текст заказа');
     check((await page.getAttribute('#done-telegram', 'href')) === 'https://t.me/parfum_maniac_zp', 'ссылка на https://t.me/parfum_maniac_zp');
     check((await page.inputValue('#order-text')) === clip, 'текст заказа показан на экране');
     await page.screenshot({ path: path.join(SHOTS, 'mobile-360-done.png') });
@@ -297,6 +313,46 @@ async function overflowX(page) {
     check(fErr.length === 0, 'file://: консоль чистая');
     await fctx.close();
 
+    /* ---------------- prefers-reduced-motion ---------------- */
+    console.log('\n[reduced motion]');
+    const rctx = await browser.newContext({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' });
+    const rpage = await rctx.newPage();
+    const rreport = watch(rpage, 'reduced');
+    await rpage.goto(BASE, { waitUntil: 'networkidle' });
+    await rpage.waitForSelector('#hero-art .hero__spin');
+    const rm = await rpage.$$eval('#hero-art .hero__spin', (els) => els.map((e) => getComputedStyle(e).animationName + '|' + getComputedStyle(e).transform));
+    check(rm.length === 3 && rm.every((x) => x === 'none|none'), 'reduced motion: флаконы не вращаются');
+    check(rreport().length === 0, 'reduced: консоль чистая');
+    await rctx.close();
+
+    /* ---------------- Старые (русские) значения в prices.json ---------------- */
+    console.log('\n[русские значения в данных]');
+    const legacy = JSON.parse(require('fs').readFileSync(path.join(SITE, 'content', 'prices.json'), 'utf8'));
+    const RU = { 'жіночий': 'женский', 'чоловічий': 'мужской', 'унісекс': 'унисекс', 'нішева': 'нишевая', 'селективна': 'селективная', 'арабська': 'арабская', 'розпив': 'распив' };
+    legacy.items.forEach((p) => {
+      p.gender = RU[p.gender] || p.gender;
+      p.category = RU[p.category] || p.category;
+      p.variants.forEach((v) => { v.type = RU[v.type] || v.type; });
+    });
+    const lctx = await browser.newContext({ viewport: { width: 360, height: 780 } });
+    const lpage = await lctx.newPage();
+    const lreport = watch(lpage, 'legacy');
+    await lpage.route('**/content/prices.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(legacy) }));
+    // старая корзина с русским ключом варианта должна мигрировать
+    await lpage.addInitScript(() => { try { localStorage.setItem('pm_cart_v1', JSON.stringify([{ id: 'lattafa-khamrah', v: 'распив-5', qty: 2 }])); } catch (e) {} });
+    await lpage.goto(BASE, { waitUntil: 'networkidle' });
+    await lpage.waitForSelector('.product-card');
+    check((await lpage.$$eval('#f-gender .chip', (e) => e.map((x) => x.textContent))).join('|') === 'Усі|Жіночі|Чоловічі|Унісекс', 'русские gender -> украинские чипы');
+    await lpage.click('#f-gender [data-value="female"]');
+    await lpage.click('#f-cat [data-value="arabic"]');
+    await lpage.waitForTimeout(450);
+    const lm = await lpage.$$eval('.product-card__meta', (els) => els.map((e) => e.textContent));
+    check(lm.length === 1 && lm[0] === 'Жіночий · Арабська', 'русские значения: фильтр и подписи по-украински: ' + lm.join('|'));
+    check(await lpage.$eval('.product-card', (c) => c.classList.contains('is-decant') && c.querySelector('[data-type]').textContent === 'розпив'), 'русское «распив» распознано как розпив');
+    check((await lpage.textContent('#cart-count')) === '2', 'старая корзина («распив-5») мигрировала');
+    check(lreport().length === 0, 'legacy: консоль чистая');
+    await lctx.close();
+
     /* ---------------- Пустой каталог ---------------- */
     console.log('\n[пустой prices.json]');
     const ectx = await browser.newContext({ viewport: { width: 360, height: 780 } });
@@ -305,7 +361,7 @@ async function overflowX(page) {
     await epage.route('**/content/prices.json', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ demo: false, items: [] }) }));
     await epage.goto(BASE, { waitUntil: 'networkidle' });
     await epage.waitForSelector('#catalog-placeholder:not([hidden])');
-    check(await epage.isVisible('#catalog-placeholder'), 'пустой каталог: плашка «Каталог обновляется»');
+    check(await epage.isVisible('#catalog-placeholder'), 'пустой каталог: плашка «Каталог оновлюється»');
     check(!(await epage.isVisible('#filters')), 'пустой каталог: фильтры скрыты');
     check(!(await epage.isVisible('#demo-bar')), 'demo: false — плашки нет');
     await epage.locator('#catalog').scrollIntoViewIfNeeded();

@@ -3,10 +3,11 @@
   'use strict';
   var PM = (window.PM = window.PM || {});
 
+  // value — нормализованный ключ (PM.genderKey), а не строка из prices.json
   var GENDERS = [
-    { value: 'женский', label: 'Женские' },
-    { value: 'мужской', label: 'Мужские' },
-    { value: 'унисекс', label: 'Унисекс' }
+    { value: 'female', label: 'Жіночі' },
+    { value: 'male', label: 'Чоловічі' },
+    { value: 'unisex', label: 'Унісекс' }
   ];
 
   var state = { gender: 'all', cat: 'all' };
@@ -39,7 +40,9 @@
         brand: p.brand || '',
         name: p.name,
         gender: p.gender || '',
+        genderKey: p.gender ? PM.genderKey(p.gender) : '',
         category: p.category || '',
+        catKey: PM.categoryKey(p.category),
         notes: Array.isArray(p.notes) ? p.notes : [],
         variants: variants,
         image: p.image || null,
@@ -81,15 +84,18 @@
 
   function renderFilters() {
     var genders = GENDERS.filter(function (g) {
-      return products.some(function (p) { return p.gender === g.value; });
+      return products.some(function (p) { return p.genderKey === g.value; });
     });
     var cats = [];
-    products.forEach(function (p) { if (p.category && cats.indexOf(p.category) < 0) cats.push(p.category); });
+    var catLabels = {};
+    products.forEach(function (p) {
+      if (p.catKey && cats.indexOf(p.catKey) < 0) { cats.push(p.catKey); catLabels[p.catKey] = PM.categoryLabel(p.category); }
+    });
 
-    els.gender.innerHTML = chipHTML('all', 'Все', state.gender === 'all') +
+    els.gender.innerHTML = chipHTML('all', 'Усі', state.gender === 'all') +
       genders.map(function (g) { return chipHTML(g.value, g.label, state.gender === g.value); }).join('');
-    els.cat.innerHTML = chipHTML('all', 'Все', state.cat === 'all') +
-      cats.map(function (c) { return chipHTML(c, PM.capitalize(c), state.cat === c); }).join('');
+    els.cat.innerHTML = chipHTML('all', 'Усі', state.cat === 'all') +
+      cats.map(function (c) { return chipHTML(c, catLabels[c], state.cat === c); }).join('');
 
     els.gender.closest('.filter-group').hidden = genders.length < 2;
     els.cat.closest('.filter-group').hidden = cats.length < 2;
@@ -106,33 +112,33 @@
     var badges = '';
     if (p.hit || p.isNew) {
       badges = '<div class="badges">' +
-        (p.hit ? '<span class="badge badge--hit"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Хит</span>' : '') +
+        (p.hit ? '<span class="badge badge--hit"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Хіт</span>' : '') +
         (p.isNew ? '<span class="badge badge--new">Новинка</span>' : '') +
         '</div>';
     }
-    var meta = [PM.capitalize(p.gender), PM.capitalize(p.category)].filter(Boolean).join(' · ');
+    var meta = [p.genderKey ? PM.GENDER_LABELS[p.genderKey] : '', p.category ? PM.categoryLabel(p.category) : ''].filter(Boolean).join(' · ');
     var notes = p.notes.length ? '<p class="product-card__notes">' + PM.esc(p.notes.join(', ')) + '</p>' : '';
 
     var volumes;
     if (p.variants.length === 1) {
       volumes = '<p class="product-card__single">' + PM.esc(p.variants[0].unit || (p.variants[0].volume_ml + ' мл')) + '</p>';
     } else {
-      volumes = '<div class="volumes" role="radiogroup" aria-label="Объём: ' + PM.esc(title) + '">' +
+      volumes = '<div class="volumes" role="radiogroup" aria-label="Об&#39;єм: ' + PM.esc(title) + '">' +
         p.variants.map(function (x) {
           var key = PM.variantKey(x);
           var on = v && key === PM.variantKey(v);
           var stock = PM.variantInStock(x);
           var label = x.unit || (x.volume_ml + ' мл');
-          var aria = PM.capitalize(x.type || '') + ' ' + label + (stock ? '' : ', нет в наличии');
-          return '<button type="button" class="vol' + (x.type === 'флакон' ? ' vol--flacon' : '') + '" role="radio" data-v="' + PM.esc(key) + '"' +
+          var aria = PM.capitalize(PM.typeLabel(x.type)) + ' ' + label + (stock ? '' : ', немає в наявності');
+          return '<button type="button" class="vol' + (PM.typeKey(x.type) === 'bottle' ? ' vol--flacon' : '') + '" role="radio" data-v="' + PM.esc(key) + '"' +
             ' aria-checked="' + (on ? 'true' : 'false') + '" tabindex="' + (on ? '0' : '-1') + '"' +
             (stock ? '' : ' aria-disabled="true"') + ' aria-label="' + PM.esc(aria) + '">' + PM.esc(label) + '</button>';
         }).join('') + '</div>';
     }
-    var isDecant = v && v.type === 'распив';
+    var isDecant = !!v && PM.typeKey(v.type) === 'decant';
     var priceHTML = v
-      ? '<span class="price" data-price>' + PM.formatPrice(v.price) + '</span><span class="product-card__type" data-type>' + PM.esc(v.type || '') + '</span>'
-      : '<span class="price price--na">Нет в наличии</span>';
+      ? '<span class="price" data-price>' + PM.formatPrice(v.price) + '</span><span class="product-card__type" data-type>' + PM.esc(PM.typeLabel(v.type)) + '</span>'
+      : '<span class="price price--na">Немає в наявності</span>';
 
     return '<article class="product-card' + (isDecant ? ' is-decant' : '') + '" data-id="' + PM.esc(p.id) + '" style="--i:' + Math.min(index, 8) + '">' +
       '<div class="product-card__media ph--' + gk + '">' + badges + media + '</div>' +
@@ -143,13 +149,13 @@
       notes + volumes +
       '<p class="product-card__price" aria-live="polite">' + priceHTML + '</p>' +
       '<button type="button" class="btn btn--primary btn--cart" data-add' + (v ? '' : ' disabled') + '>' +
-      '<span class="btn--cart__idle">В корзину</span><span class="btn--cart__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>В корзине</span></button>' +
+      '<span class="btn--cart__idle">До кошика</span><span class="btn--cart__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>У кошику</span></button>' +
       '</div></article>';
   }
 
   function filtered() {
     return products.filter(function (p) {
-      return (state.gender === 'all' || p.gender === state.gender) && (state.cat === 'all' || p.category === state.cat);
+      return (state.gender === 'all' || p.genderKey === state.gender) && (state.cat === 'all' || p.catKey === state.cat);
     });
   }
 
@@ -160,7 +166,7 @@
     if (animate !== false) els.grid.classList.add('cards-in');
     els.nothing.hidden = list.length > 0;
     els.grid.hidden = list.length === 0;
-    els.count.textContent = 'Найдено: ' + list.length;
+    els.count.textContent = 'Знайдено: ' + list.length;
     var active = state.gender !== 'all' || state.cat !== 'all';
     els.reset.hidden = !active;
     els.grid.querySelectorAll('.volumes').forEach(function (g) {
@@ -192,8 +198,8 @@
     void price.offsetWidth;
     price.classList.add('is-swapping');
     price.textContent = PM.formatPrice(v.price);
-    if (type) type.textContent = v.type || '';
-    card.classList.toggle('is-decant', v.type === 'распив');
+    if (type) type.textContent = PM.typeLabel(v.type);
+    card.classList.toggle('is-decant', PM.typeKey(v.type) === 'decant');
   }
 
   function onAdd(btn) {
@@ -206,8 +212,8 @@
     btn.classList.add('is-done');
     clearTimeout(btn._t);
     btn._t = setTimeout(function () { btn.classList.remove('is-done'); }, 1500);
-    PM.toast('Добавлено: ' + p.name + ', ' + (v.unit || v.volume_ml + ' мл'), {
-      label: 'Корзина', onClick: function () { PM.drawer.open('cart'); }
+    PM.toast('Додано: ' + p.name + ', ' + (v.unit || v.volume_ml + ' мл'), {
+      label: 'Кошик', onClick: function () { PM.drawer.open('cart'); }
     });
   }
 
