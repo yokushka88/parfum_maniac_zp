@@ -1,4 +1,713 @@
 {
-  "_comment": "TODO: цены не получены. Instagram 2026-11-29 вернул HTTP 429, других подтверждённых источников нет. Нужен прайс от владельца в UAH.",
-  "items": []
+  "demo": true,
+  "_comment": "DEMO-контент по запросу заказчика (2026-11-29). Цены и наличие выдуманы, заменить реальным прайсом от владельца. Изображений пока нет, нужны заглушки.",
+  "currency": "UAH",
+  "checked_at": "2026-11-29",
+  "items": [
+    {
+      "id": "dior-sauvage-edp",
+      "brand": "Dior",
+      "name": "Sauvage Eau de Parfum",
+      "gender": "мужской",
+      "notes": [
+        "бергамот",
+        "сычуаньский перец",
+        "лаванда",
+        "ваниль",
+        "амброксан"
+      ],
+      "category": "люкс",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 180
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 270
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 500
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 5200
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/dior-sauvage-edp.jpg",
+      "hit": true,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "dior-jadore-edp",
+      "brand": "Dior",
+      "name": "J'adore Eau de Parfum",
+      "gender": "женский",
+      "notes": [
+        "груша",
+        "дыня",
+        "магнолия",
+        "жасмин",
+        "роза"
+      ],
+      "category": "люкс",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 180
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 280
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 520
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 5900
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/dior-jadore-edp.jpg",
+      "hit": false,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "chanel-coco-mademoiselle-edp",
+      "brand": "Chanel",
+      "name": "Coco Mademoiselle Eau de Parfum",
+      "gender": "женский",
+      "notes": [
+        "апельсин",
+        "бергамот",
+        "роза",
+        "жасмин",
+        "пачули"
+      ],
+      "category": "люкс",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 200
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 310
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 580
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 6400
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/chanel-coco-mademoiselle-edp.jpg",
+      "hit": true,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "chanel-bleu-de-chanel-edp",
+      "brand": "Chanel",
+      "name": "Bleu de Chanel Eau de Parfum",
+      "gender": "мужской",
+      "notes": [
+        "грейпфрут",
+        "имбирь",
+        "ладан",
+        "кедр",
+        "сандал"
+      ],
+      "category": "люкс",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 190
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 290
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 550
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 6100
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/chanel-bleu-de-chanel-edp.jpg",
+      "hit": false,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "ysl-libre-edp",
+      "brand": "Yves Saint Laurent",
+      "name": "Libre Eau de Parfum",
+      "gender": "женский",
+      "notes": [
+        "лаванда",
+        "мандарин",
+        "флёрдоранж",
+        "ваниль",
+        "мускус"
+      ],
+      "category": "люкс",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 170
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 260
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 480
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 90,
+          "unit": "90 мл",
+          "price": 5400
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/ysl-libre-edp.jpg",
+      "hit": false,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "tom-ford-tobacco-vanille",
+      "brand": "Tom Ford",
+      "name": "Tobacco Vanille",
+      "gender": "унисекс",
+      "notes": [
+        "табачный лист",
+        "ваниль",
+        "какао",
+        "сухофрукты",
+        "специи"
+      ],
+      "category": "селективная",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 320
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 500
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 950
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 50,
+          "unit": "50 мл",
+          "price": 11500
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/tom-ford-tobacco-vanille.jpg",
+      "hit": true,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "tom-ford-lost-cherry",
+      "brand": "Tom Ford",
+      "name": "Lost Cherry",
+      "gender": "унисекс",
+      "notes": [
+        "черешня",
+        "горький миндаль",
+        "турецкая роза",
+        "бобы тонка",
+        "сандал"
+      ],
+      "category": "селективная",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 340
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 520
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 990
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 50,
+          "unit": "50 мл",
+          "price": 12500
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/tom-ford-lost-cherry.jpg",
+      "hit": false,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "kilian-love-dont-be-shy",
+      "brand": "Kilian",
+      "name": "Love, Don't Be Shy",
+      "gender": "унисекс",
+      "notes": [
+        "нероли",
+        "флёрдоранж",
+        "маршмеллоу",
+        "ваниль",
+        "мускус"
+      ],
+      "category": "селективная",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 360
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 560
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 1050
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 50,
+          "unit": "50 мл",
+          "price": 12900
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/kilian-love-dont-be-shy.jpg",
+      "hit": false,
+      "new": true,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "creed-aventus",
+      "brand": "Creed",
+      "name": "Aventus",
+      "gender": "мужской",
+      "notes": [
+        "ананас",
+        "бергамот",
+        "берёза",
+        "пачули",
+        "мускус"
+      ],
+      "category": "нишевая",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 330
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 520
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 980
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 15500
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/creed-aventus.jpg",
+      "hit": true,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "mfk-baccarat-rouge-540-edp",
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Baccarat Rouge 540 Eau de Parfum",
+      "gender": "унисекс",
+      "notes": [
+        "шафран",
+        "жасмин",
+        "амбровое дерево",
+        "смола ели",
+        "кедр"
+      ],
+      "category": "нишевая",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 380
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 600
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 1150
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 70,
+          "unit": "70 мл",
+          "price": 14500
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/mfk-baccarat-rouge-540-edp.jpg",
+      "hit": true,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "initio-oud-for-greatness",
+      "brand": "Initio",
+      "name": "Oud for Greatness",
+      "gender": "унисекс",
+      "notes": [
+        "шафран",
+        "лаванда",
+        "уд",
+        "пачули",
+        "мускус"
+      ],
+      "category": "нишевая",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 310
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 480
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 920
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 90,
+          "unit": "90 мл",
+          "price": 12800
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/initio-oud-for-greatness.jpg",
+      "hit": false,
+      "new": true,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "xerjoff-erba-pura",
+      "brand": "Xerjoff",
+      "name": "Erba Pura",
+      "gender": "унисекс",
+      "notes": [
+        "сицилийский апельсин",
+        "лимон",
+        "фруктовый аккорд",
+        "белый мускус",
+        "ваниль"
+      ],
+      "category": "нишевая",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 300
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 470
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 880
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 9800
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/xerjoff-erba-pura.jpg",
+      "hit": false,
+      "new": true,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "lattafa-khamrah",
+      "brand": "Lattafa",
+      "name": "Khamrah",
+      "gender": "унисекс",
+      "notes": [
+        "корица",
+        "финики",
+        "пралине",
+        "ваниль",
+        "бобы тонка"
+      ],
+      "category": "арабская",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 60
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 90
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 160
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 1350
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/lattafa-khamrah.jpg",
+      "hit": true,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "lattafa-yara",
+      "brand": "Lattafa",
+      "name": "Yara",
+      "gender": "женский",
+      "notes": [
+        "орхидея",
+        "гелиотроп",
+        "мандарин",
+        "тропические фрукты",
+        "ваниль"
+      ],
+      "category": "арабская",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 50
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 75
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 130
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 100,
+          "unit": "100 мл",
+          "price": 950
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/lattafa-yara.jpg",
+      "hit": false,
+      "new": false,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    },
+    {
+      "id": "armaf-club-de-nuit-intense-man",
+      "brand": "Armaf",
+      "name": "Club de Nuit Intense Man",
+      "gender": "мужской",
+      "notes": [
+        "лимон",
+        "ананас",
+        "берёза",
+        "амбра",
+        "мускус"
+      ],
+      "category": "арабская",
+      "variants": [
+        {
+          "type": "распив",
+          "volume_ml": 3,
+          "unit": "3 мл",
+          "price": 55
+        },
+        {
+          "type": "распив",
+          "volume_ml": 5,
+          "unit": "5 мл",
+          "price": 80
+        },
+        {
+          "type": "распив",
+          "volume_ml": 10,
+          "unit": "10 мл",
+          "price": 140
+        },
+        {
+          "type": "флакон",
+          "volume_ml": 105,
+          "unit": "105 мл",
+          "price": 1250
+        }
+      ],
+      "currency": "UAH",
+      "image": "site/assets/img/armaf-club-de-nuit-intense-man.jpg",
+      "hit": false,
+      "new": true,
+      "source_url": null,
+      "checked_at": "2026-11-29",
+      "demo": true
+    }
+  ]
 }
