@@ -1,0 +1,148 @@
+/* Parfum Maniac — design tokens. Подключать как есть, до styles.css.
+   Шрифты: подключить в <head>:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&subset=cyrillic,cyrillic-ext,latin&display=swap" rel="stylesheet">
+   Контраст пар (WCAG) указан в комментариях: текст / фон. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Фоны (тёплый «вечерний» чёрный) ---------- */
+  --c-bg:            #14100E; /* основной фон страницы */
+  --c-bg-alt:        #1A1411; /* чередующиеся секции */
+  --c-surface:       #1F1916; /* карточки, drawer, поля */
+  --c-surface-2:     #2A211C; /* hover карточек, чипы, аккордеон открытый */
+  --c-surface-3:     #3A2E27; /* неактивная кнопка, трек скелетона */
+  --c-overlay:       rgba(10, 7, 6, 0.72); /* подложка под drawer/модалку */
+
+  /* ---------- Линии ---------- */
+  --c-line:          #3A2E27; /* декоративные разделители (не для полей) */
+  --c-line-strong:   #857464; /* границы полей ввода/чипов: 3.87:1 к --c-surface */
+
+  /* ---------- Текст ---------- */
+  --c-text:          #F3EADF; /* 15.9:1 к bg, 14.6:1 к surface */
+  --c-text-muted:    #BFB0A0; /* 8.9:1 к bg, 7.4:1 к surface-2 */
+  --c-text-subtle:   #9C8C7C; /* 5.8:1 к bg, 5.3:1 к surface — только мелкие подписи */
+  --c-text-on-accent:#1A120D; /* текст на золоте/янтаре: 8.96:1 к --c-gold */
+
+  /* ---------- Акценты ---------- */
+  --c-gold:          #D9AE62; /* основной акцент: кнопки, цены, ссылки. 9.2:1 к bg */
+  --c-gold-hover:    #E8C27E; /* hover */
+  --c-gold-active:   #BE9349; /* pressed */
+  --c-gold-soft:     rgba(217, 174, 98, 0.14); /* фон выбранного чипа, подсветки */
+  --c-amber:         #E39A4F; /* бейдж «Новинка» (текст --c-text-on-accent, 7.9:1) */
+  --c-wine:          #8A2338; /* бейдж «Хит», декоративные пятна (белый текст 8.8:1) */
+  --c-wine-deep:     #5A1A2A; /* градиенты hero/заглушек */
+  --c-telegram:      #1A73A0; /* кнопка Telegram, белый текст 5.24:1 */
+  --c-telegram-hover:#1E86BA;
+
+  /* ---------- Статусы ---------- */
+  --c-success:       #7BC6A0; /* 8.6:1 к surface */
+  --c-error:         #F08C8C; /* 7.3:1 к surface */
+  --c-focus:         #E8C27E; /* кольцо фокуса */
+
+  /* ---------- Градиенты ---------- */
+  --g-hero: radial-gradient(120% 80% at 85% 10%, rgba(138,35,56,0.55) 0%, rgba(138,35,56,0) 55%),
+            radial-gradient(90% 70% at 10% 100%, rgba(217,174,98,0.18) 0%, rgba(217,174,98,0) 60%),
+            #14100E;
+  --g-gold-line: linear-gradient(90deg, rgba(217,174,98,0) 0%, #D9AE62 50%, rgba(217,174,98,0) 100%);
+  /* Заглушки карточек (фон «фото»), выбираются по полу товара */
+  --g-ph-female: linear-gradient(160deg, #5A1A2A 0%, #2A1418 55%, #1A1210 100%);
+  --g-ph-male:   linear-gradient(160deg, #3A3226 0%, #1F1B16 55%, #14110E 100%);
+  --g-ph-unisex: linear-gradient(160deg, #6B4A22 0%, #2E2216 55%, #17120E 100%);
+
+  /* ---------- Шрифты ---------- */
+  --f-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --f-body:    "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Шкала (mobile; десктопные значения — в --fs-*-lg, переключать на min-width:1024px) */
+  --fs-display:    40px;  /* H1 hero */
+  --fs-display-lg: 72px;
+  --fs-h2:         32px;
+  --fs-h2-lg:      48px;
+  --fs-h3:         22px;  /* заголовки карточек преимуществ/шагов (Cormorant 600) */
+  --fs-h3-lg:      26px;
+  --fs-lead:       17px;  /* подзаголовок hero */
+  --fs-lead-lg:    20px;
+  --fs-body:       16px;
+  --fs-small:      14px;
+  --fs-xs:         12px;  /* бейджи, overline — только uppercase 600+ */
+  --fs-price:      20px;  /* цена в карточке (Manrope 700) */
+
+  --lh-tight: 1.1;   /* display */
+  --lh-heading: 1.2;
+  --lh-body: 1.6;
+  --ls-overline: 0.16em;
+  --ls-button: 0.04em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Отступы (шаг 4px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  --section-y:    64px;  /* вертикальный padding секции, mobile */
+  --section-y-md: 80px;  /* >=768px */
+  --section-y-lg: 112px; /* >=1280px */
+
+  /* ---------- Сетка ---------- */
+  --container: 1200px;   /* max-width контента */
+  --gutter:    16px;     /* боковые поля, mobile */
+  --gutter-md: 32px;     /* >=768px */
+  --gutter-lg: 40px;     /* >=1280px */
+  --header-h:    60px;
+  --header-h-lg: 76px;
+  --drawer-w:    420px;  /* ширина корзины >=768px; на mobile 100vw */
+  --tap:         44px;   /* минимальная зона нажатия */
+
+  /* ---------- Радиусы ---------- */
+  --r-xs: 4px;    /* бейджи */
+  --r-sm: 8px;    /* поля ввода, чипы объёма */
+  --r-md: 12px;   /* кнопки */
+  --r-lg: 16px;   /* карточки */
+  --r-xl: 24px;   /* крупные блоки, CTA-плашка */
+  --r-pill: 999px;/* фильтры, счётчик корзины */
+
+  /* ---------- Тени (тёплые, на тёмном) ---------- */
+  --sh-1: 0 1px 2px rgba(0,0,0,0.4);
+  --sh-2: 0 8px 24px rgba(0,0,0,0.45);
+  --sh-3: 0 24px 64px rgba(0,0,0,0.6);               /* drawer, модалка */
+  --sh-glow: 0 8px 28px rgba(217,174,98,0.28);        /* hover главной кнопки */
+  --sh-focus: 0 0 0 3px #14100E, 0 0 0 5px #E8C27E;   /* фокус-кольцо */
+
+  /* ---------- Движение ---------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms;
+  --t-base: 250ms;
+  --t-slow: 400ms;
+
+  /* ---------- Слои ---------- */
+  --z-header: 50;
+  --z-sticky-cta: 60;
+  --z-overlay: 90;
+  --z-drawer: 100;
+  --z-toast: 110;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-base: 0ms;
+    --t-slow: 0ms;
+  }
+}
