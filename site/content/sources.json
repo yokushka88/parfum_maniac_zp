@@ -32,6 +32,61 @@
         }
       ],
       "outcome": "Данные не получены, landing.md и prices.json не менялись, DEMO-контент оставлен."
+    },
+    {
+      "date": "2026-11-29",
+      "requested_by": "замовник",
+      "method": "WebFetch і WebSearch, звичайний публічний доступ, без обходу логіну, без прихованих API і без підміни заголовків",
+      "requests": [
+        {
+          "url": "https://www.instagram.com/parfum_maniac_zp/",
+          "http_status": 429,
+          "result": "Too Many Requests, тіло відповіді не отримано"
+        },
+        {
+          "url": "https://t.me/s/parfum_maniac_zp",
+          "http_status": 200,
+          "result": "Публічного превʼю каналу немає: Telegram показав типову сторінку «Contact @parfum_maniac_zp» без назви, опису, постів і цін. Таку сторінку Telegram віддає для будь-якого ніка, тож існування акаунта не підтверджено"
+        },
+        {
+          "url": "https://t.me/parfum_maniac_zp",
+          "http_status": 200,
+          "result": "Типова сторінка «Telegram: Contact @parfum_maniac_zp», даних немає"
+        },
+        {
+          "url": "https://www.facebook.com/parfum_maniac_zp",
+          "http_status": 200,
+          "result": "Стіна логіну Facebook, даних сторінки немає"
+        },
+        {
+          "url": "https://www.threads.net/@parfum_maniac_zp",
+          "http_status": null,
+          "result": "WebFetch не може завантажити домен www.threads.net (запит заблоковано інструментом), даних немає"
+        }
+      ],
+      "searches": [
+        {
+          "query": "parfum_maniac_zp",
+          "result": "збігів з магазином немає (лише аромат Narcotica Maniac та інші сторонні товари)"
+        },
+        {
+          "query": "parfum maniac Запоріжжя",
+          "result": "збігів з магазином немає (каталоги top20.ua, allo.ua, OLX, Elite Parfum та інші магазини)"
+        },
+        {
+          "query": "Parfum Maniac розпив",
+          "result": "збігів з магазином немає (розпив аромату Narcotica Maniac в іноземних магазинах)"
+        },
+        {
+          "query": "parfum_maniac_zp telegram",
+          "result": "збігів з магазином немає"
+        },
+        {
+          "query": "parfum maniac zp prom",
+          "result": "збігів з магазином немає, сторінки на prom.ua не знайдено"
+        }
+      ],
+      "outcome": "Реальних даних не знайдено. landing.md і prices.json не змінювались, DEMO-контент залишено, фото не завантажувались, build-data.js не запускався."
     }
   ],
   "searches": [
